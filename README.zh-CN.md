@@ -6,7 +6,7 @@
 
 将 Strata 默认偏向对话界面的 Web 页面（`serve/web/index.html`）替换为纯粹的遥测与状态监控看板，并打包为**单个自包含离线 HTML 文件**——**无需修改任何后端 `.py` 代码**，也**不依赖任何外部 CDN 资源**。
 
-![StrataWeb 监控面板预览](docs/assets/dashboard-preview.png)
+![StrataWeb 监控面板预览](docs/assets/dashboard-preview-zh.png)
 
 ---
 
@@ -155,7 +155,8 @@ StrataWeb/
 ├── vite.config.js                   # Vite + Vuetify + 单文件构建配置
 ├── docs/
 │   └── assets/
-│       └── dashboard-preview.png    # README 预览截图
+│       ├── dashboard-preview.png    # 英文版 README 预览截图
+│       └── dashboard-preview-zh.png # 中文版 README 预览截图
 └── src/
     ├── App.vue                      # 主布局与遥测数据编排
     ├── main.js                      # 应用初始化与按需引入的 ECharts 模块

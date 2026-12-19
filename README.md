@@ -155,7 +155,8 @@ StrataWeb/
 ├── vite.config.js                   # Vite + Vuetify + single-file build config
 ├── docs/
 │   └── assets/
-│       └── dashboard-preview.png    # README preview screenshot
+│       ├── dashboard-preview.png    # English README preview screenshot
+│       └── dashboard-preview-zh.png # Chinese README preview screenshot
 └── src/
     ├── App.vue                      # Main layout & telemetry wiring
     ├── main.js                      # App bootstrap & tree-shaken ECharts setup
