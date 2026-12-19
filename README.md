@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-A minimalist, **Material You (Material Design 3)** real-time status monitoring dashboard built for [Strata](https://github.com/strata-ai/strata) local LLM inference servers.
+A minimalist, **Material You (Material Design 3)** real-time status monitoring dashboard built for [Strata](https://github.com/Niko1221/Strata) local LLM inference servers.
 
 It replaces Strata's default chat-heavy web interface (`serve/web/index.html`) with a pure telemetry & monitoring dashboard packaged as a **single self-contained offline HTML file** — requiring **zero backend `.py` changes** and **zero external CDN dependencies**.
 
@@ -41,12 +41,32 @@ It replaces Strata's default chat-heavy web interface (`serve/web/index.html`) w
 
 ## 🚀 Quick Start
 
-### Prerequisites
+### Option A: Standalone One-Line Deploy (No Node.js Required)
+
+Both `apply.ps1` and `apply.sh` work standalone — they auto-detect your Strata installation (PATH, standard installer, Scoop, Chocolatey, Winget, Homebrew) and automatically download the latest `index.html` from GitHub Releases:
+
+**Windows (PowerShell):**
+
+```powershell
+irm https://raw.githubusercontent.com/EdgeAtZero/StrataWeb/main/apply.ps1 | iex
+```
+
+**Linux / macOS / Git Bash:**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/EdgeAtZero/StrataWeb/main/apply.sh | bash
+```
+
+*(You can also download `apply.ps1` / `apply.sh` alone and run `.\apply.ps1 -Download` or `./apply.sh --download`, or pass `-Version v1.0.0` / `--version v1.0.0` for a specific release.)*
+
+### Option B: Build from Source
+
+#### Prerequisites
 
 - Node.js `>= 18`
 - A running local Strata instance
 
-### Install & Build
+#### Install & Build
 
 ```bash
 npm install
@@ -55,41 +75,47 @@ npm run build
 
 The single-file output is generated at `dist/index.html`.
 
-### One-Click Deploy
+#### Deploy from Cloned Repository
 
-#### Windows (PowerShell)
+##### Windows (PowerShell)
 
 Use [apply.ps1](apply.ps1) to build, back up Strata's original `index.html`, and deploy automatically without restarting Strata:
 
 ```powershell
-# Build and deploy (auto-detects Scoop / STRATA_WEB_DIR, or pass -TargetDir)
+# Build and deploy (auto-detects PATH, standard installer, Scoop, Chocolatey, Winget, or STRATA_WEB_DIR)
 .\apply.ps1 -Build
 
 # Deploy an existing dist\index.html without rebuilding
 .\apply.ps1
 
+# Force download latest GitHub Release instead of local build
+.\apply.ps1 -Download
+
 # Deploy to a custom Strata web directory
 .\apply.ps1 -Build -TargetDir "path\to\strata\control\serve\web"
 
-# Restore Strata's original index.html from backup\
+# Restore Strata's original index.html from backup
 .\apply.ps1 -Restore
 ```
 
-#### Linux / macOS / Git Bash
+##### Linux / macOS / Git Bash
 
-Use [apply.sh](apply.sh) to build, back up, and deploy:
+Use [apply.sh](apply.sh) to build, download, back up, and deploy:
 
 ```bash
 chmod +x apply.sh
 
-# Build and deploy (auto-detects common paths, or pass --target-dir / STRATA_WEB_DIR)
-./apply.sh --build --target-dir "/path/to/strata/control/serve/web"
+# Build and deploy (auto-detects PATH / common paths, or pass --target-dir / STRATA_WEB_DIR)
+./apply.sh --build
 
-# Deploy an existing dist/index.html without rebuilding
+# Force download latest GitHub Release instead of local build
+./apply.sh --download
+
+# Deploy to a custom Strata web directory
 ./apply.sh --target-dir "/path/to/strata/control/serve/web"
 
-# Restore Strata's original index.html from backup/
-./apply.sh --restore --target-dir "/path/to/strata/control/serve/web"
+# Restore Strata's original index.html from backup
+./apply.sh --restore
 ```
 
 Then open your Strata server URL (e.g. `http://127.0.0.1:47831/`) in your browser.

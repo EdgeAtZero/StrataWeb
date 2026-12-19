@@ -60,7 +60,7 @@
           <div class="setting-row">
             <span class="m3-body-md font-weight-medium">{{ t('settings.seedColor') }}</span>
             <div class="d-flex align-center ga-2">
-              <v-tooltip v-for="s in SEED_PRESETS" :key="s.id" :text="s.label" location="top">
+              <v-tooltip v-for="s in SEED_PRESETS" :key="s.id" :text="t(`settings.seed_${s.id}`)" location="top">
                 <template #activator="{ props: tipProps }">
                   <button
                     v-bind="tipProps"
@@ -68,7 +68,7 @@
                     class="seed-swatch"
                     :class="{ active: seedHex.toLowerCase() === s.hex.toLowerCase() }"
                     :style="{ '--swatch': s.hex }"
-                    :aria-label="s.label"
+                    :aria-label="t(`settings.seed_${s.id}`)"
                     @click="$emit('update:seedHex', s.hex)"
                   >
                     <v-icon
@@ -158,14 +158,19 @@
                 class="m3-native-input"
                 @keyup.enter="saveKey"
               />
-              <button
-                type="button"
-                class="input-eye-btn"
-                :aria-label="showKey ? 'Hide key' : 'Show key'"
-                @click="showKey = !showKey"
-              >
-                <v-icon :icon="showKey ? mdiEyeOffOutline : mdiEyeOutline" size="18" />
-              </button>
+              <v-tooltip :text="t(showKey ? 'settings.hideKey' : 'settings.showKey')" location="top">
+                <template #activator="{ props: tipProps }">
+                  <button
+                    v-bind="tipProps"
+                    type="button"
+                    class="input-eye-btn"
+                    :aria-label="t(showKey ? 'settings.hideKey' : 'settings.showKey')"
+                    @click="showKey = !showKey"
+                  >
+                    <v-icon :icon="showKey ? mdiEyeOffOutline : mdiEyeOutline" size="18" />
+                  </button>
+                </template>
+              </v-tooltip>
             </div>
 
             <v-btn

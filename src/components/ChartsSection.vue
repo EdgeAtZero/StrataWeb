@@ -50,7 +50,7 @@
               { value: 'gib', label: 'GiB' },
               { value: 'pct', label: '%' },
             ]"
-            aria-label="Resource unit"
+            :aria-label="t('charts.resourceUnit')"
           />
         </div>
 
