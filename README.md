@@ -118,7 +118,7 @@ chmod +x apply.sh
 ./apply.sh --restore
 ```
 
-Then open your Strata server URL (e.g. `http://127.0.0.1:47831/`) in your browser.
+Then open your Strata server URL (default: `http://127.0.0.1:8080/`) in your browser.
 
 ---
 
