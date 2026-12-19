@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="theme-color" content="#111318" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Strata Monitor</title>
+    <link rel="icon" href="/web/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Prevent flash before Vue/Vuetify mounts: follow OS system theme by default
+      try {
+        const mode = localStorage.getItem('strata.m3.mode') || 'system';
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+        const bg = isDark ? '#111318' : '#F9F9FF';
+        document.documentElement.style.backgroundColor = bg;
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', bg);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

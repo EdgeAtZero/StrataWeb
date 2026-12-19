@@ -1,0 +1,190 @@
+:root {
+  --font-sans: 'Inter', 'Segoe UI Variable', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+html, body {
+  font-family: var(--font-sans) !important;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+button, a, input, label {
+  touch-action: manipulation;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+.v-application {
+  font-family: var(--font-sans) !important;
+  background: var(--m3-bg) !important;
+  color: var(--m3-on-surface) !important;
+  transition: background-color 300ms cubic-bezier(0.2, 0, 0, 1),
+    color 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== Material Design 3 Type Scale ==================== */
+.m3-headline-sm {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.m3-display-kpi {
+  font-size: clamp(28px, 2.2vw, 34px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.m3-title-lg {
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.m3-title-md {
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.m3-title-sm {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+}
+
+.m3-body-md {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.m3-body-sm {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.m3-label-md {
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* ==================== Material Design 3 Surface Containers ==================== */
+.m3-card {
+  background-color: var(--m3-surface-container) !important;
+  border-radius: 24px !important;
+  transition: background-color 300ms cubic-bezier(0.2, 0, 0, 1),
+    color 300ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.m3-card-xl {
+  background-color: var(--m3-surface-container) !important;
+  border-radius: 28px !important;
+  transition: background-color 320ms cubic-bezier(0.2, 0, 0, 1),
+    color 300ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.m3-dialog-card {
+  background-color: var(--m3-surface-high) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28) !important;
+  transition: background-color 300ms cubic-bezier(0.2, 0, 0, 1),
+    color 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.v-overlay__scrim {
+  backdrop-filter: blur(4px);
+}
+
+/* Material Design 3 Inverse-Surface Snackbar */
+.m3-snackbar .v-snackbar__wrapper {
+  background-color: var(--m3-inverse-surface) !important;
+  color: var(--m3-inverse-on-surface) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24) !important;
+}
+
+.m3-card-primary {
+  background-color: var(--m3-primary-container) !important;
+  color: var(--m3-on-primary-container) !important;
+  border-radius: 24px !important;
+  transition: background-color 300ms cubic-bezier(0.2, 0, 0, 1),
+    color 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.m3-card-hover:hover {
+  background-color: var(--m3-surface-high) !important;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+  transition: background-color 320ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.v-chip {
+  transition: background-color 300ms cubic-bezier(0.2, 0, 0, 1),
+    color 300ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.status-dot.pulse {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+/* Material Design 3 Plain Tooltip (inverseSurface / inverseOnSurface) */
+.v-tooltip > .v-overlay__content {
+  background-color: var(--m3-inverse-surface) !important;
+  color: var(--m3-inverse-on-surface) !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  padding: 5px 11px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--m3-outline-variant);
+  border-radius: 9999px;
+}
